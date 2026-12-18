@@ -56,7 +56,7 @@ rustls = { workspace = true }
 # Cannot use workspace = true when overriding default-features
 tokio = { version = "1.50", default-features = false, features = ["sync", "macros"] }
 # WASM-compatible reqwest (uses web-sys/fetch API instead of native sockets)
-reqwest = { version = "0.13", default-features = false, features = ["gzip", "brotli", "deflate", "charset"] }
+reqwest = { git = "https://github.com/Ludea/reqwest", default-features = false, features = ["gzip", "brotli", "deflate", "charset"] }
 # gloo-timers provides WASM-compatible sleep functionality
 gloo-timers = { version = "0.4", features = ["futures"] }
 # web-sys for browser APIs (console logging, localStorage for caching)
