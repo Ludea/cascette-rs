@@ -1,6 +1,6 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1772171726679,
-  "repoUrl": "https://github.com/wowemulation-dev/cascette-rs",
+  "lastUpdate": 1797856879525,
+  "repoUrl": "https://github.com/Ludea/cascette-rs",
   "entries": {
     "Benchmark": [
       {
@@ -1469,6 +1469,48 @@ window.BENCHMARK_DATA = {
             "name": "bpsv_generation/summary/all",
             "value": 198,
             "range": "± 1",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "danielsreichenbach@tuta.com",
+            "name": "Daniel S. Reichenbach",
+            "username": "danielsreichenbach"
+          },
+          "committer": {
+            "email": "danielsreichenbach@tuta.com",
+            "name": "Daniel S. Reichenbach",
+            "username": "danielsreichenbach"
+          },
+          "distinct": true,
+          "id": "5ee61938494e0f7781e2f09e7b70b9d43db503af",
+          "message": "fix(installation): gate PathNormalizer dir_case to case-sensitive platforms\n\nThe dir_case field is only read on linux and macos. Gate the field and\nits HashMap/Mutex imports with the same cfg so Windows does not fail\nwith dead-code and unused-import errors under -D warnings.",
+          "timestamp": "2026-12-20T06:01:35+07:00",
+          "tree_id": "1af7f713ed79831210482b93fc9fb5aab0ba26b7",
+          "url": "https://github.com/Ludea/cascette-rs/commit/5ee61938494e0f7781e2f09e7b70b9d43db503af"
+        },
+        "date": 1797856878585,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "bpsv_generation/versions/wow",
+            "value": 1186,
+            "range": "± 7",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "bpsv_generation/cdns/wow",
+            "value": 1034,
+            "range": "± 2",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "bpsv_generation/summary/all",
+            "value": 214,
+            "range": "± 11",
             "unit": "ns/iter"
           }
         ]
