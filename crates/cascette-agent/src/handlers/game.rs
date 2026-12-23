@@ -179,6 +179,7 @@ pub async fn set_game_config(state: &Arc<AppState>, body: GameConfigRequest) -> 
 /// Agent.exe writes this file during `HandleGameConfig` to persist launch
 /// parameters. We write a JSON-encoded config matching the known fields.
 /// Errors are non-fatal — the response is returned regardless.
+#[cfg(not(target_os = "wasi"))]
 async fn write_launcher_db(install_path: &str, body: &GameConfigRequest) {
     use tokio::io::AsyncWriteExt;
 
@@ -208,5 +209,26 @@ async fn write_launcher_db(install_path: &str, body: &GameConfigRequest) {
                 "failed to create Launcher.db"
             );
         }
+    }
+}
+
+/// Write Launcher.db using wasip3_fs (WASI).
+#[cfg(target_os = "wasi")]
+async fn write_launcher_db(install_path: &str, body: &GameConfigRequest) {
+    let db_path = std::path::Path::new(install_path).join("Launcher.db");
+    let content = serde_json::json!({
+        "uid": body.uid,
+        "binary_type": body.binary_type,
+        "run64bit": body.run64bit,
+        "launch_arguments": body.launch_arguments,
+    });
+    let bytes = content.to_string().into_bytes();
+
+    if let Err(e) = fs::write(&db_path, &bytes).await {
+        tracing::warn!(
+            path = %db_path.display(),
+            error = %e,
+            "failed to write Launcher.db"
+        );
     }
 }
