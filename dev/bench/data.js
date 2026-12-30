@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797856879525,
+  "lastUpdate": 1798619397438,
   "repoUrl": "https://github.com/Ludea/cascette-rs",
   "entries": {
     "Benchmark": [
@@ -1511,6 +1511,48 @@ window.BENCHMARK_DATA = {
             "name": "bpsv_generation/summary/all",
             "value": 214,
             "range": "± 11",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "danielsreichenbach@tuta.com",
+            "name": "Daniel S. Reichenbach",
+            "username": "danielsreichenbach"
+          },
+          "committer": {
+            "email": "danielsreichenbach@tuta.com",
+            "name": "Daniel S. Reichenbach",
+            "username": "danielsreichenbach"
+          },
+          "distinct": true,
+          "id": "2e311d56b7c91348eba9782bb4360cf2d1807b1f",
+          "message": "chore: remove provenance notes from comments and untrack PROMPT.md\n\nComments and READMEs describe the formats, not how the project found the details. Keep the source records in private notes.\n\n- READMEs: shorten the disclaimer to a plain independence note\n- compression.rs and local_header.rs: drop tool names, addresses, and internal symbol names\n- CHANGELOG.md: describe client behavior without symbol names\n- PROMPT.md: keep the local copy, remove it from tracking, and add it to .gitignore",
+          "timestamp": "2026-12-28T16:35:30+07:00",
+          "tree_id": "58ac39fe081efc4e984f0c2048781c47ee7089fd",
+          "url": "https://github.com/Ludea/cascette-rs/commit/2e311d56b7c91348eba9782bb4360cf2d1807b1f"
+        },
+        "date": 1798619396844,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "bpsv_generation/versions/wow",
+            "value": 1464,
+            "range": "± 24",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "bpsv_generation/cdns/wow",
+            "value": 1311,
+            "range": "± 12",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "bpsv_generation/summary/all",
+            "value": 264,
+            "range": "± 3",
             "unit": "ns/iter"
           }
         ]
