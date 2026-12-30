@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798619397438,
+  "lastUpdate": 1798624495521,
   "repoUrl": "https://github.com/Ludea/cascette-rs",
   "entries": {
     "Benchmark": [
@@ -1553,6 +1553,48 @@ window.BENCHMARK_DATA = {
             "name": "bpsv_generation/summary/all",
             "value": 264,
             "range": "± 3",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "danielsreichenbach@tuta.com",
+            "name": "Daniel S. Reichenbach",
+            "username": "danielsreichenbach"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0d098ee360d3f1c23c214dee56544618f99bd335",
+          "message": "Merge pull request #51 from Ludea/u64\n\nport cache crate to wasi host",
+          "timestamp": "2026-12-30T16:15:49+07:00",
+          "tree_id": "f1c9105d7a67012b7de9803dca45abcd710c32b1",
+          "url": "https://github.com/Ludea/cascette-rs/commit/0d098ee360d3f1c23c214dee56544618f99bd335"
+        },
+        "date": 1798624494215,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "bpsv_generation/versions/wow",
+            "value": 1133,
+            "range": "± 5",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "bpsv_generation/cdns/wow",
+            "value": 1010,
+            "range": "± 15",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "bpsv_generation/summary/all",
+            "value": 195,
+            "range": "± 0",
             "unit": "ns/iter"
           }
         ]
