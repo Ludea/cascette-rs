@@ -1,4 +1,4 @@
 [toolchain]
-channel = "1.98"
+channel = "1.100"
 components = ["rustfmt", "clippy", "rust-src", "rust-analyzer"]
 profile = "default"

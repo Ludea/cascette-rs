@@ -3,12 +3,12 @@
 //! This module provides optimized caching for NGDP/CASC protocol operations.
 //!
 //! On native platforms, this integrates with the cascette-cache multi-layer caching system.
-//! On WASM, a no-op cache is provided since persistent storage is not available.
+//! Browser WASM uses localStorage. WASI uses the filesystem or memory cache.
 //!
 //! ## Performance Note
 //!
-//! On native platforms, this module bridges sync and async code. When called from async
-//! contexts, it uses a shared background runtime to avoid blocking the current runtime.
+//! Native calls from async contexts use a separate thread. WASI executes cache
+//! operations on the calling thread.
 
 use std::time::Duration;
 
@@ -39,10 +39,18 @@ mod native {
     fn get_shared_runtime() -> &'static Runtime {
         #[allow(clippy::expect_used)]
         SHARED_RUNTIME.get_or_init(|| {
-            tokio::runtime::Builder::new_multi_thread()
-                .worker_threads(1)
+            #[cfg(target_arch = "wasm32")]
+            let mut builder = tokio::runtime::Builder::new_current_thread();
+            #[cfg(not(target_arch = "wasm32"))]
+            let mut builder = {
+                let mut builder = tokio::runtime::Builder::new_multi_thread();
+                builder
+                    .worker_threads(1)
+                    .thread_name("cascette-cache-runtime");
+                builder
+            };
+            builder
                 .enable_all()
-                .thread_name("cascette-cache-runtime")
                 .build()
                 .expect("Failed to create shared cache runtime")
         })
@@ -85,6 +93,9 @@ mod native {
     impl ProtocolCache {
         /// Create a new high-performance protocol cache
         pub fn new(config: &CacheConfig) -> Result<Self> {
+            // WASI cannot use the background thread used by the native runtime.
+            #[cfg(target_arch = "wasm32")]
+            let _runtime_guard = get_shared_runtime().enter();
             let cache: Arc<dyn AsyncCache<ProtocolCacheKey> + Send + Sync> =
                 if let Some(ref cache_dir) = config.cache_dir {
                     let disk_config = DiskCacheConfig::new(cache_dir)
@@ -117,6 +128,7 @@ mod native {
             })
         }
 
+        #[cfg(not(target_arch = "wasm32"))]
         fn execute_async<F, T>(operation: F) -> Result<T>
         where
             F: std::future::Future<Output = cascette_cache::error::CacheResult<T>> + Send + 'static,
@@ -142,6 +154,22 @@ mod native {
                     crate::error::ProtocolError::Cache(CacheError::Backend(e.to_string()))
                 })
             }
+        }
+
+        #[cfg(target_arch = "wasm32")]
+        fn execute_async<F, T>(operation: F) -> Result<T>
+        where
+            F: std::future::Future<Output = cascette_cache::error::CacheResult<T>>,
+        {
+            // Cache operations do not require a separate thread. Avoid nesting
+            // Tokio's block_on when called from an existing runtime.
+            let result = if Handle::try_current().is_ok() {
+                futures::executor::block_on(operation)
+            } else {
+                get_shared_runtime().block_on(operation)
+            };
+            result
+                .map_err(|e| crate::error::ProtocolError::Cache(CacheError::Backend(e.to_string())))
         }
 
         fn parse_legacy_key(key: &str) -> ProtocolCacheKey {
